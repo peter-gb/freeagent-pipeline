@@ -1,0 +1,123 @@
+//  Freeagent Medallion Data Model | dbdiagram.io //
+
+//  ----- BRONZE LAYER ----- //
+
+Table freeagent_bronze {
+  TIMESLIP_ID	        nvarchar
+  TIMESLIP_DATED_ON	  nvarchar
+  INVOICE_ID	        nvarchar
+  INVOICE_DATED_ON	  nvarchar
+  PROJECT_ID	        nvarchar
+  TASK_ID	            nvarchar
+  TASK_NAME	          nvarchar
+  USER_ID	            nvarchar
+  FIRST_NAME	        nvarchar
+  LAST_NAME	          nvarchar
+  EMAIL	              nvarchar
+  CONTACT_NAME	      nvarchar
+  HOURS	              nvarchar
+  IS_BILLABLE	        nvarchar
+  BILLING_RATE	      nvarchar
+  BILLING_PERIOD	    nvarchar
+  CURRENCY	          nvarchar
+  INVOICE_DUE_ON	    nvarchar
+  INVOICE_PAID_ON	    nvarchar
+  INVOICE_PAID_VALUE	nvarchar
+  INVOICE_TOTAL_VALUE	nvarchar
+  INVOICE_STATUS	    nvarchar
+  COMMENT	            nvarchar
+  TIMESLIP_CREATED_AT	nvarchar
+  TIMESLIP_UPDATED_AT	nvarchar
+  USER_CREATED_AT	    nvarchar
+  USER_UPDATED_AT	    nvarchar
+  INVOICE_CREATED_AT	nvarchar
+  INVOICE_UPDATED_AT	nvarchar
+  TASK_CREATED_AT	    nvarchar
+  TASK_UPDATED_AT	    nvarchar
+}
+
+
+//  ----- SILVER LAYER ----- //
+
+Table timeslips_fact {
+  TIMESLIP_ID	        int pk
+  USER_ID             int [ref: > users.USER_ID, not null]
+  TASK_ID             int [ref: > tasks.TASK_ID, not null]
+  CLIENT_ID           varbinary [ref: > clients.client_id, not null]
+  project_id          int [ref: > projects.PROJECT_ID, not null]
+  invoice_id          int [ref: > invoices.INVOICE_ID, not null]
+  TIMESLIP_DATED_ON	  date
+  HOURS	              float
+  COMMENT	            nvarchar
+  TIMESLIP_CREATED_AT	datetime2
+  TIMESLIP_UPDATED_AT	datetime2
+}
+
+Table invoices {
+  INVOICE_ID	        int pk
+  INVOICE_DATED_ON	  date
+  INVOICE_CREATED_AT	date
+  INVOICE_UPDATED_AT	date
+  INVOICE_DUE_ON	    date
+  INVOICE_PAID_ON	    date
+  INVOICE_PAID_VALUE	float
+  INVOICE_TOTAL_VALUE	float
+  INVOICE_STATUS	    nvarchar
+  
+}
+
+Table users {
+  USER_ID	        int pk
+  FIRST_NAME	    nvarchar
+  LAST_NAME	      nvarchar
+  EMAIL	          nvarchar
+  USER_CREATED_AT	datetime2
+  USER_UPDATED_AT	datetime2
+}
+
+Table tasks {
+  TASK_ID	        int pk
+  TASK_NAME	      varchar
+  IS_BILLABLE	    bit
+  BILLING_RATE	  float
+  BILLING_PERIOD	nvarchar
+  CURRENCY	      nvarchar
+  TASK_CREATED_AT	datetime2
+  TASK_UPDATED_AT	datetime2
+}
+
+Table projects {
+  PROJECT_ID	  nvarchar pk
+}
+
+Table clients {
+  client_id     varbinary pk
+  CONTACT_NAME	nvarchar
+}
+
+// ** Note Client_ID is a hash of contact name
+
+
+//  ----- GOLD LAYER ----- //
+
+table user_billing_gold {
+  USER_ID int
+  month date
+  first_name string
+  last_name string
+  total_billed_usd float
+  total_hours float
+  unique_clients int
+}
+
+table client_billing_gold {
+  client_id int
+  month date
+  total_invoice_amount float
+  no_projects int
+  no_consultants int
+  total_hours int
+}
+
+
+
