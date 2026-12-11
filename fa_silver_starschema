@@ -1,0 +1,36 @@
+--create schema pgb
+
+---- Create SILVER PROJECTS
+--select distinct project_id
+--into pgb.silver_projects
+--from raw.freeagent
+
+--select * from pgb.silver_projects
+
+---- Create SILVER INVOICES
+--select distinct
+--	 invoice_id
+--	,INVOICE_STATUS
+--	,CAST(INVOICE_DATED_ON AS DATE) AS INVOICE_DATED_ON
+--	,CAST(INVOICE_CREATED_AT AS DATE) AS INVOICE_CREATED_AT
+--	,CAST(INVOICE_UPDATED_AT AS DATE) AS INVOICE_UPDATED_AT
+--	,CAST(INVOICE_DUE_ON AS DATE) 	  AS INVOICE_DUE_ON
+--	,CAST(INVOICE_PAID_ON AS DATE) 	  AS INVOICE_PAID_ON
+--	,CAST(INVOICE_PAID_VALUE AS FLOAT) AS INVOICE_PAID_VALUE
+--	,CAST(INVOICE_TOTAL_VALUE AS FLOAT) AS INVOICE_TOTAL_VALUE
+--into pgb.silver_invoices
+--from raw.freeagent
+
+--select * from pgb.silver_invoices
+
+
+
+
+/* TO DO 
+
+Timeslips
+Users
+Tasks
+Clients
+
+*/
