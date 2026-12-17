@@ -1,0 +1,55 @@
+DROP TABLE IF EXISTS pgb.fa_silver_projects,
+pgb.fa_silver_invoices,
+pgb.fa_silver_clients,
+pgb.fa_silver_users,
+pgb.fa_silver_tasks,
+pgb.fa_silver_fct_timeslips;
+CREATE TABLE pgb.fa_silver_projects (
+    project_id INT NOT NULL CONSTRAINT pk_fa_silver_projects PRIMARY KEY
+);
+CREATE TABLE pgb.fa_silver_invoices (
+    invoice_id INT NOT NULL CONSTRAINT pk_fa_silver_invoices PRIMARY KEY,
+    invoice_status NVARCHAR(50),
+    invoice_dated_on DATE,
+    invoice_due_on DATE,
+    invoice_paid_on DATE,
+    invoice_paid_value DECIMAL(18, 2),
+    invoice_total_value DECIMAL(18, 2),
+    invoice_created_at DATETIME2,
+    invoice_updated_at DATETIME2
+);
+CREATE TABLE pgb.fa_silver_clients (
+    client_id VARBINARY(32) NOT NULL CONSTRAINT pk_fa_silver_clients PRIMARY KEY,
+    contact_name NVARCHAR(255)
+);
+CREATE TABLE pgb.fa_silver_users (
+    user_id INT NOT NULL CONSTRAINT pk_fa_silver_users PRIMARY KEY,
+    first_name NVARCHAR(100),
+    last_name NVARCHAR(100),
+    email NVARCHAR(255),
+    user_created_at DATETIME2,
+    user_updated_at DATETIME2
+);
+CREATE TABLE pgb.fa_silver_tasks (
+    task_id INT NOT NULL CONSTRAINT pk_fa_silver_tasks PRIMARY KEY,
+    task_name NVARCHAR(255),
+    is_billable BIT,
+    billing_rate DECIMAL(18, 2),
+    billing_period NVARCHAR(20),
+    currency NVARCHAR(10),
+    task_created_at DATETIME2,
+    task_updated_at DATETIME2
+);
+CREATE TABLE pgb.fa_silver_fct_timeslips (
+    timeslip_id INT NOT NULL CONSTRAINT pk_fa_silver_fct_timeslips PRIMARY KEY,
+    user_id INT,
+    task_id INT,
+    client_id VARBINARY(32),
+    project_id INT,
+    invoice_id INT,
+    timeslip_dated_on DATE,
+    hours DECIMAL(9, 2),
+    comment NVARCHAR(MAX),
+    timeslip_created_at DATETIME2,
+    timeslip_updated_at DATETIME2
+);
